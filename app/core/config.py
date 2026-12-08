@@ -11,16 +11,16 @@ class Settings(BaseSettings):
     DEBUG: bool = True
 
     # Database
-    DATABASE_URL: str
+    DATABASE_URL: str = "postgresql://postgres:postgres@localhost:5432/tradingpulse"
 
     # JWT
-    SECRET_KEY: str
+    SECRET_KEY: str = "your-super-secret-key-change-this-min-32-chars-long"
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
     REFRESH_TOKEN_EXPIRE_DAYS: int = 7
 
     # Telegram
-    TELEGRAM_BOT_TOKEN: str = ""
+    TELEGRAM_BOT_TOKEN: str = "placeholder"
 
     # CORS
     FRONTEND_URL: str = "http://localhost:5173"
@@ -35,4 +35,5 @@ def get_settings() -> Settings:
     return Settings()
 
 
+# ✅ Ye line sabse important hai
 settings = get_settings()
