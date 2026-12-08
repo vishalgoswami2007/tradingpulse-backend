@@ -11,7 +11,7 @@ from app.api import auth
 # Import models so they are registered with Base
 from app.models import User, Alert, Watchlist, ScannerConfig
 
-from app.api import auth , watchlist
+from app.api import auth , watchlist , alerts , scanner
 
 # Create tables
 Base.metadata.create_all(bind=engine)
@@ -46,6 +46,8 @@ app.add_middleware(
 # Register routes
 app.include_router(auth.router)
 app.include_router(watchlist.router)
+app.include_router(alerts.router)    # <-- Add
+app.include_router(scanner.router)
 
 
 @app.get("/")
