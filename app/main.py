@@ -7,15 +7,11 @@ from app.core.database import Base, engine
 from app.api import auth
 # app/main.py
 
-from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
-from app.core.config import settings
-from app.core.database import Base, engine
 
 # Import models so they are registered with Base
 from app.models import User, Alert, Watchlist, ScannerConfig
 
-from app.api import auth
+from app.api import auth , watchlist
 
 # Create tables
 Base.metadata.create_all(bind=engine)
@@ -49,6 +45,7 @@ app.add_middleware(
 
 # Register routes
 app.include_router(auth.router)
+app.include_router(watchlist.router)
 
 
 @app.get("/")
