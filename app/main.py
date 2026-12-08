@@ -5,6 +5,22 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import settings
 from app.core.database import Base, engine
 from app.api import auth
+# app/main.py
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from app.core.config import settings
+from app.core.database import Base, engine
+
+# Import models so they are registered with Base
+from app.models import User, Alert, Watchlist, ScannerConfig
+
+from app.api import auth
+
+# Create tables
+Base.metadata.create_all(bind=engine)
+
+# ... baaki code same
 
 # Create tables (dev only; use Alembic for prod)
 Base.metadata.create_all(bind=engine)
