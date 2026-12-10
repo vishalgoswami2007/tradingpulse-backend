@@ -21,6 +21,9 @@ def fetch_stock_data(symbol: str, period: str = "5d", interval: str = "15m") -> 
             logger.warning(f"No data found for {symbol}")
             return None
         
+        # ✅ Column names ko lowercase me convert karo (FIX)
+        df.columns = [col.lower() for col in df.columns]
+        
         return df
     except Exception as e:
         logger.error(f"Error fetching stock data for {symbol}: {e}")
@@ -28,9 +31,9 @@ def fetch_stock_data(symbol: str, period: str = "5d", interval: str = "15m") -> 
 
 
 def fetch_crypto_data(symbol: str, timeframe: str = "15m", limit: int = 100) -> Optional[pd.DataFrame]:
-    """Fetch crypto data from Binance via CCXT"""
+    """Fetch crypto data from Bybit via CCXT"""
     try:
-        exchange = ccxt.binance()
+        exchange = ccxt.bybit()  # Binance ki jagah Bybit (India me aasaan)
         ohlcv = exchange.fetch_ohlcv(symbol, timeframe=timeframe, limit=limit)
         
         if not ohlcv:
@@ -40,6 +43,8 @@ def fetch_crypto_data(symbol: str, timeframe: str = "15m", limit: int = 100) -> 
         df = pd.DataFrame(ohlcv, columns=['timestamp', 'open', 'high', 'low', 'close', 'volume'])
         df['timestamp'] = pd.to_datetime(df['timestamp'], unit='ms')
         df.set_index('timestamp', inplace=True)
+        
+        df.columns = [col.lower() for col in df.columns]
         
         return df
     except Exception as e:
