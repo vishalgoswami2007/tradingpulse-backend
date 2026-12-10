@@ -16,7 +16,7 @@ from app.api import auth , watchlist , alerts , scanner
 # Create tables
 Base.metadata.create_all(bind=engine)
 
-# ... baaki code same
+
 
 # Create tables (dev only; use Alembic for prod)
 Base.metadata.create_all(bind=engine)
